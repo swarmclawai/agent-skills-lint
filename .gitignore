@@ -1,0 +1,21 @@
+# Local planning artifact, not shipped
+spec.md
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Deps
+node_modules/
+
+# Test output
+coverage/
+.vitest/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store

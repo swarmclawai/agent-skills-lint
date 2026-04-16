@@ -1,0 +1,81 @@
+{
+  "name": "@swarmclawai/agent-skills-lint",
+  "version": "0.1.0",
+  "description": "Cross-agent skill validator and installer — Claude Code, Codex, OpenCode, Aider, Copilot, Cursor, Gemini, Droid, Trae, Kiro, and more. Built for agents.",
+  "license": "MIT",
+  "author": "SwarmClaw AI",
+  "homepage": "https://github.com/swarmclawai/agent-skills-lint",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swarmclawai/agent-skills-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/swarmclawai/agent-skills-lint/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "opencode",
+    "aider",
+    "cursor",
+    "copilot",
+    "gemini",
+    "skills",
+    "lint",
+    "linter",
+    "validator",
+    "ai-agents",
+    "coding-agents",
+    "cli",
+    "agent-cli"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-skills-lint": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CONTRIBUTING.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build && pnpm run test && pnpm run typecheck"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "gray-matter": "^4.0.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

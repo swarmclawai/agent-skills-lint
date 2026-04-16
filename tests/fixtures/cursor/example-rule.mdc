@@ -1,0 +1,11 @@
+---
+description: Apply these rules when editing TypeScript files to enforce the project's type-safety conventions.
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+alwaysApply: false
+---
+
+# TypeScript rules
+
+- Prefer type over interface for simple aliases.
