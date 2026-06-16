@@ -41,6 +41,13 @@ describe("lint", () => {
     expect(result.skillCount).toBe(1);
   });
 
+  it("accepts common OpenClaw metadata keys", async () => {
+    const result = await lint(path.join(fixtures, "claw"), { flavor: "claw" });
+    expect(result.errorCount).toBe(0);
+    expect(result.skillCount).toBe(1);
+    expect(result.issues.some((i) => i.rule === "unknown-frontmatter-key")).toBe(false);
+  });
+
   it("treats warnings as errors under --strict", async () => {
     // a valid skill with an unknown field would trip strict mode
     // we use the claude flavor on the valid dir: no unknown keys, so still clean

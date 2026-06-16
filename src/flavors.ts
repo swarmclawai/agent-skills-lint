@@ -100,7 +100,16 @@ export const FLAVORS: Record<FlavorId, Flavor> = {
     fileExtension: ".md",
     skillFilename: "SKILL.md",
     userInstallRoot: (home = os.homedir()) => path.join(home, ".openclaw", "skills"),
-    knownFrontmatterKeys: ["name", "description", "trigger", "version", "metadata"],
+    knownFrontmatterKeys: [
+      "name",
+      "description",
+      "trigger",
+      "version",
+      "metadata",
+      "homepage",
+      "read_when",
+      "license",
+    ],
   },
   droid: {
     id: "droid",
